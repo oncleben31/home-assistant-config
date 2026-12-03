@@ -26,7 +26,7 @@ action:
       - conditions:
           - condition: state
             entity_id: !input sensor_weather_alert
-            state: ["Jaune", "Orange", "Rouge"]
+            state: ["yellow", "orange", "red"]
         sequence:
           - service: !input notifier
             data:
@@ -42,9 +42,9 @@ action:
       - conditions:
           - condition: state
             entity_id: !input sensor_weather_alert
-            state: "Vert"
-          # F: Vérfie que l'état n'est pas revenue à 'Vert' après que l'entity était non disponible.
-          # E: Check if state is back to 'Vert' after entity was unvailable.
+            state: "green"
+          # F: Vérfie que l'état n'est pas revenue à 'green' après que l'entity était non disponible.
+          # E: Check if state is back to 'green' after entity was unvailable.
           - "{{ trigger.from_state.state != 'unavailable' }}"
         sequence:
           - service: !input notifier
